@@ -101,6 +101,7 @@ export class Timeline {
       ctx.restore();
     }
     ctx.restore();
+    if (goal) this.nameGoal(goal, y);
     this.values(history, x, y, right, goal);
   }
 
@@ -151,8 +152,16 @@ export class Timeline {
     ctx.lineTo(right, y(goal));
     ctx.stroke();
     ctx.setLineDash([]);
+  }
+
+  /** Drawn after the lines, on black, so none of them runs through the words. */
+  nameGoal(goal, y) {
+    const { ctx } = this;
+    const words = `Goal ${time(goal)}`;
+    ctx.fillStyle = '#000';
+    ctx.fillRect(PAD.left - 4, y(goal) - 18, ctx.measureText(words).width + 10, 17);
     ctx.fillStyle = '#f5f5f7';
-    ctx.fillText(`Goal ${time(goal)}`, PAD.left, y(goal) - 5);
+    ctx.fillText(words, PAD.left, y(goal) - 5);
   }
 
   /** The newest values at the right edge, or those under the pointer. */
@@ -168,7 +177,7 @@ export class Timeline {
     const rows = LINES.map((line) => ({ ...line, v: p[line.key], y: y(p[line.key]) }));
     // Push the three words apart, keeping their order.
     for (let k = 1; k < rows.length; k++) rows[k].y = Math.max(rows[k].y, rows[k - 1].y + 16);
-    const spill = rows.at(-1).y - (this.h - PAD.bottom);
+    const spill = rows.at(-1).y - (this.h - PAD.bottom - 8); // clear of the word Errors
     if (spill > 0) {
       rows.at(-1).y -= spill;
       for (let k = rows.length - 2; k >= 0; k--) rows[k].y = Math.min(rows[k].y, rows[k + 1].y - 16);
