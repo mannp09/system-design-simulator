@@ -138,6 +138,16 @@ test('the sweep finds the limit that theory predicts', () => {
   assert.equal(cut.breaks, 0);
 });
 
+test('a design that never bends is not given a limit', () => {
+  const servers = Array.from({ length: 6 }, (_, k) => `server${k + 1}`);
+  const wide = build(
+    [['users1', { retries: 0 }], ['balancer1', {}], ...servers.map((id) => [id, { workers: 8 }])],
+    [['users1', 'balancer1'], ...servers.map((id) => ['balancer1', id])],
+  );
+  const [found] = [...sweep(wide, { image: 1 }, 1)];
+  assert.deepEqual(found, { breaks: 1280, reach: 1280, open: true });
+});
+
 test('numbers are written the way people read them', () => {
   assert.deepEqual([time(0.4), time(214.4), time(1000), time(1240), time(12400)], ['0 ms', '214 ms', '1 s', '1.2 s', '12 s']);
   assert.deepEqual([percent(0), percent(0.004), percent(0.02), percent(0.973), percent(1)], ['0%', '0.4%', '2%', '97%', '100%']);

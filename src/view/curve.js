@@ -23,7 +23,10 @@ export class Curve {
   /** Measure the current design once it has stopped changing. */
   measure({ fresh = false } = {}) {
     clearTimeout(this.timer);
-    if (fresh) this.before = this.now = null;
+    if (fresh) {
+      this.id += 1; // whatever the worker is still measuring belongs to the old design
+      this.before = this.now = this.shape = null;
+    }
     this.timer = setTimeout(() => {
       const { design, sim } = this.app;
       const shape = JSON.stringify([design.nodes.map(({ id, set }) => [id, set]), design.wires, sim.mix]);
@@ -47,13 +50,13 @@ export class Curve {
     const { now, before, host } = this;
     const W = host.clientWidth;
     if (!now || now.breaks === null || !W) return;
-    write(this.says, now.breaks < 1 ? 'This design cannot answer anyone.' : `This design holds up to about ${amount(now.breaks)} requests a second. Then the line takes over.`);
+    write(this.says, limitOf(now));
     const H = W < 560 ? 300 : 400;
     const pad = { top: 34, right: 18, bottom: 44, left: W < 560 ? 48 : 64 };
     const reach = Math.max(now.reach, before?.reach ?? 0);
     const x = (v) => pad.left + (v / reach) * (W - pad.left - pad.right);
     const y = (ms) => H - pad.bottom - (Math.min(ms, TOP) / TOP) * (H - pad.top - pad.bottom);
-    const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `p95 latency against traffic. It breaks near ${amount(now.breaks)} requests a second.` });
+    const root = svg('svg', { viewBox: `0 0 ${W} ${H}`, height: H, role: 'img', 'aria-label': `p95 latency against traffic. ${limitOf(now)}` });
     const text = (words, props) => root.append(svg('text', props, words));
 
     for (const ms of [0, 250, 500, 750, 1000]) {
@@ -80,6 +83,12 @@ export class Curve {
     text('You Are Here', { x: x(here) + (left ? -8 : 8), y: pad.top - 14, 'text-anchor': left ? 'end' : 'start', class: 'strong' });
     host.replaceChildren(root, legend(before, now.theory));
   }
+}
+
+function limitOf({ breaks, open }) {
+  if (breaks < 1) return 'This design cannot answer anyone.';
+  if (open) return `This design holds more than ${amount(breaks)} requests a second, the most this chart tries.`;
+  return `This design holds up to about ${amount(breaks)} requests a second. Then the line takes over.`;
 }
 
 function legend(before, theory) {

@@ -6,6 +6,7 @@ import { Sim } from './sim.js';
 
 const WARM = 5; // seconds left out while the system fills up
 const RUN = 25;
+const MOST = 1280; // requests a second, the end of the search
 
 /** One point of the curve. */
 export function measure(design, { traffic, mix, seed = 11 }) {
@@ -20,11 +21,21 @@ export const healthy = (point) => point.p95 <= 500 && point.errors <= 0.01;
 
 /**
  * Measure a design point by point, first finding a range that shows the bend.
+ * `open` means it never bent, so `breaks` is only the most that was tried.
  * A generator, so whoever draws it can stop at any time.
  */
 export function* sweep(design, mix, points = 24) {
   let top = 40;
-  while (top < 1280 && healthy(measure(design, { traffic: top, mix }))) top *= 2;
+  let holds = healthy(measure(design, { traffic: top, mix }));
+  while (holds && top < MOST) {
+    top *= 2;
+    holds = healthy(measure(design, { traffic: top, mix }));
+  }
+  if (holds) {
+    yield { breaks: MOST, reach: MOST, open: true };
+    for (let k = 1; k <= points; k++) yield measure(design, { traffic: (MOST * k) / points, mix });
+    return;
+  }
   let [lo, hi] = [top > 40 ? top / 2 : 0, top];
   for (let k = 0; k < 5; k++) {
     const mid = (lo + hi) / 2;
