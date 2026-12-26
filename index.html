@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Back Pressure: System Design You Can Watch Break</title>
+  <meta name="description" content="A living architecture diagram. Turn up the traffic, watch the lines form, then fix it with load balancers, caches, replicas, queues and rate limits.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="Back Pressure">
+  <meta property="og:description" content="System design you can watch break. Seven levels and a sandbox, on a real queueing simulator.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mannp09.github.io/back-pressure/">
+  <meta property="og:image" content="https://mannp09.github.io/back-pressure/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="vendor/three/three.module.min.js">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/bench.css">
+  <link rel="stylesheet" href="styles/sections.css">
+</head>
+<body>
+  <a class="skip" href="#build">Skip to the system</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#build">Back Pressure</a>
+      <nav aria-label="Sections">
+        <a href="#build">Build</a>
+        <a href="#limit">Limit</a>
+        <a href="#ideas">Ideas</a>
+        <a href="https://github.com/mannp09/back-pressure">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="bench-section" id="build" aria-labelledby="title">
+      <div class="hero">
+        <h1 id="title">Watch A System Break</h1>
+        <p class="lede">Every light is a request. Turn up the traffic until it falls over, then fix it.</p>
+      </div>
+
+      <div class="tabs-wrap">
+        <div class="tabs" id="levels" role="group" aria-label="Level"></div>
+      </div>
+
+      <div class="bench">
+        <div class="work">
+          <div class="stage-box" id="stage-box">
+            <canvas id="stage" class="stage" aria-hidden="true"></canvas>
+            <div class="labels" id="labels" role="group" aria-label="Parts of the system"></div>
+            <div class="tray" id="tray" role="group" aria-label="Add a part"></div>
+            <p class="key" id="key"></p>
+            <p class="no-stage" id="no-stage" hidden>This browser cannot draw the 3D stage because WebGL is off. The simulator, the goals and the charts still work: pick a part here to change it.</p>
+          </div>
+          <p class="verdict" id="verdict"></p>
+          <div class="transport">
+            <button class="round primary" id="play" type="button" aria-label="Pause"></button>
+            <div class="seg" id="speed" role="group" aria-label="Speed"></div>
+            <div class="dial">
+              <label for="traffic">Traffic</label>
+              <div class="dial-track">
+                <input type="range" id="traffic" min="0" step="1">
+                <span class="notch" id="notch" hidden></span>
+              </div>
+              <output id="traffic-now" for="traffic"></output>
+            </div>
+            <div class="pushes">
+              <button class="pill" id="spike" type="button">Spike</button>
+              <button class="pill" id="kill-one" type="button">Kill One</button>
+            </div>
+          </div>
+          <figure class="timeline">
+            <figcaption>
+              <span>Latency, Last Minute</span>
+              <span class="legend" id="timeline-legend"></span>
+            </figcaption>
+            <canvas id="timeline" role="img"></canvas>
+          </figure>
+        </div>
+
+        <div class="side">
+          <section class="card level-card" id="level-card" aria-labelledby="level-name"></section>
+          <section class="card inspector" id="inspector" aria-label="Selected part"></section>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="limit" aria-labelledby="limit-title">
+      <div class="head">
+        <h2 id="limit-title">Where It Breaks</h2>
+        <p class="lede" id="limit-says" aria-live="polite"></p>
+      </div>
+      <div class="content">
+        <figure class="card curve-card">
+          <div class="curve" id="curve"></div>
+        </figure>
+        <p class="note">The design on the stage, run on its own at 24 levels of traffic for 25 simulated seconds each, without spikes or failures. It breaks where p95 passes 500 ms or more than 1% of requests fail.</p>
+      </div>
+    </section>
+
+    <section class="page" id="ideas" aria-labelledby="ideas-title">
+      <div class="head">
+        <h2 id="ideas-title">Seven Ideas To Keep</h2>
+        <p class="lede">One for each level, with the name and the formula to say out loud.</p>
+      </div>
+      <div class="content">
+        <ol class="ideas" id="ideas-list"></ol>
+      </div>
+    </section>
+
+    <section class="page" id="numbers" aria-labelledby="numbers-title">
+      <div class="head">
+        <h2 id="numbers-title">The Numbers Are Made Up</h2>
+        <p class="lede">They are round so that you can do the math in your head. Real systems differ by ten times or more in every direction. The formulas do not change.</p>
+      </div>
+      <div class="content">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Teaching values for every part">
+          <table id="numbers-table"></table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="content">
+      <p>Made by <a href="https://mannp.com">Mann Patel</a></p>
+      <p><a href="https://github.com/mannp09/back-pressure">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <p class="hidden" id="say" role="status"></p>
+  <noscript><p class="noscript">Back Pressure needs JavaScript to run its simulator.</p></noscript>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

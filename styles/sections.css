@@ -1,0 +1,53 @@
+/* Below the first screen. */
+
+.page { padding-block: clamp(64px, 8vw, 112px); }
+.head { text-align: center; padding: 0 22px; }
+.head h2 { font-size: clamp(34px, 5vw, 60px); }
+.content { max-width: 1180px; margin-inline: auto; padding-inline: 22px; }
+.note { margin-top: 18px; font-size: 14px; color: var(--ink-2); max-width: 760px; }
+
+.curve-card { margin-top: clamp(28px, 4vw, 44px); }
+.curve { min-height: 400px; }
+.curve svg { display: block; width: 100%; overflow: visible; }
+.curve text { font-size: 13px; fill: var(--ink-2); font-variant-numeric: tabular-nums; }
+.curve text.strong { font-weight: 700; fill: var(--ink); }
+.curve .grid { stroke: rgb(255 255 255 / 0.09); }
+.curve .beyond { fill: rgb(255 105 97 / 0.08); }
+.curve path, .curve-legend line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.curve .now { stroke: var(--blue); }
+.curve .before { stroke: #636366; }
+.curve .theory { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 1 5; }
+.curve .dot { fill: var(--blue); }
+.curve .dot.bad { fill: var(--down); }
+.curve .here { stroke: var(--ink); stroke-width: 1.5; }
+.curve-legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.curve-legend span { display: flex; align-items: center; gap: 8px; }
+.curve .curve-legend svg { width: 24px; height: 8px; }
+
+.ideas { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0; }
+.idea { grid-column: span 2; display: flex; flex-direction: column; }
+.idea:nth-child(n + 4) { grid-column: span 3; }
+.idea h3 { font-size: 21px; line-height: 1.15; }
+.idea .formula { margin-top: 14px; }
+.idea .note-text { flex: 1; }
+.idea .more { align-self: flex-start; margin: 6px 0 -10px; }
+
+.table-wrap { margin-top: clamp(28px, 4vw, 44px); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+th { padding: 8px 12px; text-align: left; font-weight: 600; white-space: nowrap; }
+thead th { font-size: 13px; color: var(--ink-2); }
+tbody th, td { height: 48px; padding: 0 12px; border-top: 1px solid var(--hair); white-space: nowrap; }
+tr > :first-child { padding-left: 0; }
+tr > :last-child { padding-right: 0; text-align: right; }
+
+@media (max-width: 1080px) {
+  .ideas { grid-template-columns: 1fr 1fr; }
+  .idea, .idea:nth-child(n + 4) { grid-column: auto; }
+}
+@media (max-width: 720px) {
+  .ideas { grid-template-columns: 1fr; gap: 14px; }
+  .curve { min-height: 300px; }
+  table { font-size: 14px; }
+  tbody th, td { height: auto; padding: 12px 6px; line-height: 1.3; white-space: normal; }
+  thead th { padding-inline: 6px; }
+}

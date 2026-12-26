@@ -1,0 +1,13 @@
+{
+  "name": "back-pressure",
+  "version": "1.0.0",
+  "description": "System design you can watch break. A queueing simulator drawn as a living architecture diagram.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Mann Patel (https://mannp.com)",
+  "scripts": {
+    "test": "node --test",
+    "start": "npx --yes serve ."
+  }
+}
