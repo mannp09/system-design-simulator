@@ -111,3 +111,6 @@ footer .content { display: flex; justify-content: space-between; gap: 16px; padd
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* On phones the bar keeps the short half of the name. */
+@media (max-width: 734px) { .name-rest { display: none; } }

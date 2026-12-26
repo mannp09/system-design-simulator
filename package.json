@@ -1,5 +1,5 @@
 {
-  "name": "back-pressure",
+  "name": "system-design-simulator",
   "version": "1.0.0",
   "description": "System design you can watch break. A queueing simulator drawn as a living architecture diagram.",
   "type": "module",

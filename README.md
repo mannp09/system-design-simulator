@@ -1,8 +1,8 @@
-# Back Pressure
+# System Design Simulator
 
 **System design you can watch break.** Every light is a request. Turn up the traffic, watch the lines form, then fix it before the budget runs out.
 
-### [Open Back Pressure](https://mannp09.github.io/back-pressure/)
+### [Open The System Design Simulator](https://mannp09.github.io/system-design-simulator/)
 
 ![A web server under a tall red stack of waiting requests while retries stream in](preview.png)
 
@@ -70,8 +70,8 @@ Plain JavaScript modules. No framework, no build step, no requests to other serv
 ## Run It
 
 ```sh
-git clone https://github.com/mannp09/back-pressure.git
-cd back-pressure
+git clone https://github.com/mannp09/system-design-simulator.git
+cd system-design-simulator
 npx serve .
 ```
 
